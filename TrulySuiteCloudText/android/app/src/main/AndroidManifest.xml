@@ -1,0 +1,74 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Cloud Text Messaging by Truly (the user, 2026-12-20): your other
+         devices read and send this phone's texts. Its permissions are its
+         packages': the internet (here, as Truly Locate declares it),
+         notifications and push (truly_notifications), READ_SMS and
+         SEND_SMS (truly_sms_permission, through truly_cloud_text) and
+         READ_CONTACTS (truly_device / truly_telephony). Google Play: the SMS
+         permissions under the "cross-device synchronization or transfer of
+         SMS" exception, with a Permissions Declaration Form (the user's).
+         Never the default SMS app: no SMS role part is in it (truly_sms is
+         not), so Android never offers it as the texting app. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- truly_find_ring brings the ring's (2026-12-21: rung and Loud
+         Pinged, never located): USE_FULL_SCREEN_INTENT for its page over
+         the lock screen, ACCESS_NOTIFICATION_POLICY to lift Do Not Disturb,
+         the shortService FOREGROUND_SERVICE, and no location. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- No permissions shared with the other Truly apps (as every Truly app
+         since 2026-10-29): an app declaring the same permission as one
+         signed otherwise could not be installed beside it. -->
+    <permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <uses-permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.SEND_AUTO_REPLY" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.SEND_AUTO_REPLY" tools:node="remove" />
+    <application
+        android:label="Cloud Text Messaging by Truly"
+        android:name="${applicationName}"
+        android:hasFragileUserData="true"
+        android:icon="@drawable/ic_cloud_text">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- The shared providers answer no other app (as Truly Locate's):
+             the permissions that guarded them are removed above. -->
+        <provider android:name="org.unifiedhub.truly_account.SharedSignInProvider" android:exported="false" tools:replace="android:exported" />
+        <provider android:name="org.unifiedhub.truly_notices.TrulyNoticesProvider" android:exported="false" tools:replace="android:exported" />
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- The privacy policy and terms open in the browser (url_launcher). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+</manifest>

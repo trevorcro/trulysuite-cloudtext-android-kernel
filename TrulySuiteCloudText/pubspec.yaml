@@ -1,0 +1,48 @@
+name: truly_suite_cloud_text
+description: "Cloud Text Messaging by Truly (the user, 2026-12-20): your other devices, the Command Center first, read and send this phone's texts and read its contacts. A Truly One account, its profile, push, and truly_cloud_text's answerer; one screen: the switch and the log. Android only. Never the default SMS app."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Everything the app is: the account and its profile, push (the commands
+  # come by push, answered with the app closed), the answerer, the look.
+  truly_api_client:
+    path: ../packages/truly_api_client
+  truly_account:
+    path: ../packages/truly_account
+  truly_profile:
+    path: ../packages/truly_profile
+  # The push the commands come in, this device's commands reported to the
+  # server, and Ring / Loud Ping answered with the app closed (the user,
+  # 2026-12-21: "ring and loud ping only in both cloud apps"). Never
+  # truly_find_device: no locating, no location permission.
+  truly_find_ring:
+    path: ../packages/truly_find_ring
+  # SEND_SMS / READ_SMS / READ_CONTACTS, answered; READ_SMS and SEND_SMS
+  # come with it (truly_sms_permission).
+  truly_cloud_text:
+    path: ../packages/truly_cloud_text
+  # The screen's permissions card (SMS, contacts, notifications).
+  truly_permissions:
+    path: ../packages/truly_permissions
+  truly_notifications:
+    path: ../packages/truly_notifications
+  truly_notices:
+    path: ../packages/truly_notices
+  truly_ui:
+    path: ../packages/truly_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

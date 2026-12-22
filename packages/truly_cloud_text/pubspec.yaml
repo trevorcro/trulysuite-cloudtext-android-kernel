@@ -1,0 +1,56 @@
+name: truly_cloud_text
+description: "Cloud Text Messaging by Truly, the phone's side (the user, 2026-12-20): your other devices (the Command Center first) read and send this phone's texts and read its contacts. A truly_find_ring FindAnswerer for SEND_SMS, READ_SMS and READ_CONTACTS, pushed by serverws as Find Your Device's commands are, so they are answered with the app closed. Off until turned on after a disclosure; only the account's own devices, never a friend; a notice on the phone for every remote send; a log on the phone of every text read or sent. Never the default SMS app: READ_SMS / SEND_SMS come from truly_sms_permission alone, no SMS role."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.5
+  # FindAnswerer, the hook it fills, and the push that brings the commands
+  # (truly_find_ring: no location, 2026-12-21).
+  truly_find_ring:
+    path: ../truly_find_ring
+  # The switch, the log and its card, and the own-devices-only check,
+  # shared with Cloud File Server (2026-12-22, DESIGN DECISION #1).
+  truly_remote_answer:
+    path: ../truly_remote_answer
+  # The notice left on the phone for each text sent from another device.
+  truly_notifications:
+    path: ../truly_notifications
+  # Asking for SMS and Contacts when it is turned on, and the settings card.
+  truly_permissions:
+    path: ../truly_permissions
+  # READ_SMS and SEND_SMS (its manifest), shared with truly_sms; no role.
+  truly_sms_permission:
+    path: ../truly_sms_permission
+  # Its Kotlin: SmsStore.recent (the texts, newest first, with the names the
+  # phone shows) and SmsStore.smsManager (each SIM's), used by this
+  # package's CloudTextPlugin. READ_CONTACTS is its manifest's too.
+  truly_telephony:
+    path: ../truly_telephony
+  # The phone's contacts with a phone number (DeviceContactsRepository).
+  truly_device:
+    path: ../truly_device
+  truly_ui:
+    path: ../truly_ui
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  # test/cloud_text_log_test.dart: the old log and switch still read.
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  # Sending and reading texts from any isolate, the push's background one
+  # included (CloudTextPlugin, on the application context: truly_telephony's
+  # own SMS channel needs an activity and answers only the default SMS app).
+  plugin:
+    platforms:
+      android:
+        package: com.trulysuite.truly_cloud_text
+        pluginClass: CloudTextPlugin

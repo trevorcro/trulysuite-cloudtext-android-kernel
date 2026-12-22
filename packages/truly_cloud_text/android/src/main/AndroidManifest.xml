@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- truly_cloud_text (2026-12-21): Cloud Text Messaging by Truly's phone
+     side. Nothing declared here: READ_SMS and SEND_SMS are
+     truly_sms_permission's, READ_CONTACTS truly_telephony's and
+     POST_NOTIFICATIONS truly_notifications'. No SMS role part (no
+     SMS_DELIVER receiver, SENDTO activity or RESPOND_VIA_MESSAGE service):
+     an app with this package is never offered as the phone's texting app.
+     Google Play: the SMS permissions under the "cross-device
+     synchronization or transfer of SMS" exception, with its declaration. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
